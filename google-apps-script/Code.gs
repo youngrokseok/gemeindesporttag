@@ -4,7 +4,6 @@ var SHEET_ANGEBOTE = "Angebote";
 var HEADERS = [
   "Zeitstempel",
   "Teilnehmer",
-  "Altersgruppe",
   "Beitrag (€)",
   "Angebote",
 ];
@@ -25,15 +24,14 @@ function doPost(e) {
     for (var i = 0; i < participants.length; i++) {
       var p = participants[i] || {};
       var name = String(p.name || "").trim();
-      var ageGroup = String(p.ageGroup || "").trim();
       var amount = Number(p.amount) || 0;
       var activities = Array.isArray(p.activities) ? p.activities.join(", ") : "";
 
-      if (!name || !ageGroup || !activities) {
+      if (!name || !activities) {
         return json_({ ok: false, error: "Unvollständige Teilnehmerdaten." });
       }
 
-      rows.push([timestamp, name, ageGroup, amount, activities]);
+      rows.push([timestamp, name, amount, activities]);
     }
 
     sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
@@ -107,7 +105,7 @@ function rebuildAngeboteSheet_() {
 
   for (var i = 1; i < data.length; i++) {
     var name = String(data[i][1] || "").trim();
-    var activitiesStr = String(data[i][4] || "").trim();
+    var activitiesStr = String(data[i][3] || "").trim();
     if (!name || !activitiesStr) continue;
 
     var acts = activitiesStr.split(",");

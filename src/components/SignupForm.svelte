@@ -1,5 +1,5 @@
 <script>
-  import { config } from "../lib/config.js";
+  import { config, participantAmount } from "../lib/config.js";
   import ParticipantCard from "./ParticipantCard.svelte";
 
   let { onsuccess, submitting = $bindable(false) } = $props();
@@ -10,7 +10,6 @@
     return {
       id: nextId++,
       name: "",
-      ageGroupId: "",
       activities: [],
     };
   }
@@ -40,7 +39,6 @@
 
     for (const p of participants) {
       const name = p.name.trim();
-      const ageGroup = config.ageGroups.find((g) => g.id === p.ageGroupId);
       const activities = config.activities.filter((a) =>
         p.activities.includes(a.id),
       );
@@ -48,17 +46,13 @@
       if (!name) {
         throw new Error("Bitte für jede Person einen Vollnamen angeben.");
       }
-      if (!ageGroup) {
-        throw new Error(`Bitte Altersgruppe für ${name} wählen.`);
-      }
       if (activities.length === 0) {
         throw new Error(`Bitte mindestens ein Angebot für ${name} wählen.`);
       }
 
       result.push({
         name,
-        ageGroup: ageGroup.label,
-        amount: ageGroup.amount,
+        amount: participantAmount(p.activities),
         activities: activities.map((a) => a.label),
       });
     }

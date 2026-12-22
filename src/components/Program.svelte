@@ -1,7 +1,7 @@
 <script>
   import { config } from "../lib/config.js";
 
-  const { event, program, fees } = config;
+  const { event, program, feeLabel } = config;
 </script>
 
 <section
@@ -30,7 +30,7 @@
 
     <div class="mt-5 border-t border-line pt-4">
       <p class="font-semibold text-ink">Eigenbeitrag pro Person</p>
-      <p class="mt-1 text-muted">{fees}</p>
+      <p class="mt-1 text-muted">{feeLabel}</p>
       <p class="mt-3 text-muted">
         PayPal:
         <a

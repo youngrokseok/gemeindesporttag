@@ -1,9 +1,10 @@
 <script>
-  import { config } from "../lib/config.js";
+  import { config, participantAmount } from "../lib/config.js";
 
   let { index, participant, onremove } = $props();
 
   const canRemove = $derived(index > 0);
+  const amount = $derived(participantAmount(participant.activities));
 
   function toggleActivity(activityId) {
     if (participant.activities.includes(activityId)) {
@@ -22,6 +23,9 @@
   <div class="mb-4 flex items-center justify-between gap-3">
     <h4 class="font-display m-0 text-base tracking-tight text-ink">
       Teilnehmer {index + 1}
+      {#if amount > 0}
+        <span class="ml-2 text-sm font-semibold text-accent-deep">{amount} €</span>
+      {/if}
     </h4>
     {#if canRemove}
       <button
@@ -45,31 +49,6 @@
       class="w-full rounded-xl border border-line bg-white px-3.5 py-3 text-ink outline-none transition focus:border-accent/50 focus:ring-2 focus:ring-accent/30"
     />
   </label>
-
-  <fieldset class="mb-4 border-0 p-0">
-    <legend class="mb-2 block text-sm font-semibold text-ink">
-      Altersgruppe / Eigenbeitrag
-    </legend>
-    <div class="grid gap-2">
-      {#each config.ageGroups as group}
-        <label
-          class="flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition
-            {participant.ageGroupId === group.id
-            ? 'border-accent/55 bg-[#eef8f2]'
-            : 'border-line bg-white'}"
-        >
-          <input
-            type="radio"
-            name="age-{participant.id}"
-            value={group.id}
-            bind:group={participant.ageGroupId}
-            class="mt-1 accent-accent"
-          />
-          <span class="text-sm font-medium text-ink">{group.label}</span>
-        </label>
-      {/each}
-    </div>
-  </fieldset>
 
   <fieldset class="border-0 p-0">
     <legend class="mb-2 block text-sm font-semibold text-ink">
